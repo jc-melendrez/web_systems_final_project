@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {% block head %}{% endblock %}
+    <style>
+      body {
+        display: flex;
+        flex-direction: column;
+        margin: 0;
+        
+      }
+      .navbar {
+        display: flex;
+      }
+      .navlinks {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: gray;
+      }
+      .navlinks a {
+        margin-left: 40px;
+        font-size: 20px;
+        text-decoration: none;
+      }
+      .logo {
+        background-color: gray;
+      }
+      .logo h1 {
+        margin-left: 20px;
+      }
+    </style>
+    <title>{% block title %}{% endblock %}</title>
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="logo" style="width: 50%">
+        <h1>Rental App</h1>
+      </div>
+      <div class="navlinks" style="width: 50%">
+        <a href="">Home</a>
+        <a href="">Rentals</a>
+        <a href="">Applications</a>
+      </div>
+    </div>
+    {% block content %}{% endblock %}
+  </body>
+</html>

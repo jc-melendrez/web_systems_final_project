@@ -1,0 +1,30 @@
+{% extends 'base.html' %} 
+{% block head %}
+    <style>
+        .active_rentals h2{
+            margin-top: 40px;
+            margin-bottom: 5px;
+        }
+        .active_rentals h3{
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+    </style>
+{% endblock %}
+{% block title %} Home {% endblock %}
+
+{% block content %}
+    <div style="display: flex; flex-direction: column; align-items: center; margin-top: 40px;">
+        <div class="active_rentals" style="border-radius: 10px; background-color: rgb(198, 198, 198); width: 90%; display: flex; flex-direction:column; justify-content: center; align-items: center;">
+            <h2 >Active Rentals</h2>
+            <h3 style="font-size: 40px;">{{ num_of_active }}</h3>
+        </div>    
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; margin-top: 40px;">
+        <div class="active_rentals" style="border-radius: 10px; background-color: rgb(198, 198, 198); width: 90%; display: flex; flex-direction:column; justify-content: center; align-items: center;">
+            <h2 >Pending Applications</h2>
+            <h3 style="font-size: 40px;">{{ num_of_pending }}</h3>
+        </div>    
+    </div>
+{% endblock %}
