@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Details</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f8fa;
+            color: #333;
+        }
+
+        header {
+            background: #2f3e46;
+            color: #fff;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+            font-size: 20px;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            margin: 30px auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 24px;
+            color: #2f3e46;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h3 {
+            margin-bottom: 10px;
+            color: #354f52;
+        }
+
+        .info-box {
+            background: #f2f4f5;
+            border-left: 4px solid #84a98c;
+            padding: 15px 20px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+
+        .property-img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .actions {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .actions button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        .approve {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .reject {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .back {
+            background-color: #bdc3c7;
+            color: #333;
+        }
+
+        .actions button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h2>Landlord Portal</h2>
+        <nav>
+            <a href="{% url 'home' %}">Dashboard</a>
+            <a href="{% url 'rentals' %}">Rentals</a>
+            <a href="{% url 'applications' %}">Applications</a>
+            <a href="{% url 'logout' %}" onclick="return confirm('Are you sure you want to logout?')">Logout</a>   
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1>📄 Application Details</h1>
+
+        <div class="section">
+            <h3>👤 Tenant Information</h3>
+            <div class="info-box">
+                <p><strong>Name:</strong> {{ app.tenant.name }}</p>
+                <p><strong>Email:</strong> {{ app.tenant.email }}</p>
+                <p><strong>Phone:</strong> {{ app.tenant.phone_number }}</p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🏠 Property Details</h3>
+            <div class="info-box">
+                <p><strong>Title:</strong> {{ app.rental.property }}</p>
+                <p><strong>Monthly Rent:</strong> ₱{{ app.rental.price }}</p>
+                <p><strong>Status:</strong> {{ app.rental.status }}</p>
+                <img src="{{ app.rental.image.url }}" alt="Property Image" class="property-img">
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📝 Application Details</h3>
+            <div class="info-box">
+                <p><strong>Date Applied:</strong> {{ app.date|date:"M y, d"}}</p>
+                <p><strong>Current Status:</strong> {{ app.status }}</p>
+                <p><strong>Message from Tenant:</strong><br>
+                “{{ app.message }}”</p>
+            </div>
+        </div>
+
+        <div class="actions">
+            <form method="post" action="{% url 'update_application_status' app.application_id %}">
+                {% csrf_token %}
+                <button type="submit" name="action" value="approve" class="approve">✅ Approve</button>
+                <button type="submit" name="action" value="reject" class="reject">❌ Reject</button>
+                <a href="{% url 'applications' %}" class="back" style="padding:10px 25px; border-radius:6px; background:#bdc3c7; text-decoration:none; color:#333;">← Back to Applications</a>
+            </form>
+        </div>
+
+    </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Landlord Signup</title>
+  <style>
+    body{font-family:Arial, sans-serif;background:#f5f6fa;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}
+    .signup-container{background:#fff;padding:40px 30px;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.1);width:100%;max-width:420px;text-align:center;}
+    h2{margin-bottom:20px;color:#2c3e50;}
+    form{text-align:left;}
+    .field{margin-bottom:12px;}
+    label{font-size:14px;color:#555;display:block;margin-bottom:6px;}
+    input[type="text"], input[type="email"], input[type="tel"], input[type="password"], input{
+      width:100%;padding:12px;border:1px solid #ccc;border-radius:6px;font-size:15px;box-sizing:border-box;
+    }
+    .errorlist{color:#d93025;margin:6px 0 0;font-size:13px;}
+    .message{padding:10px;border-radius:5px;margin-bottom:12px;font-size:14px;}
+    .message.error{background:#f8d7da;color:#721c24;}
+    .message.success{background:#d4edda;color:#155724;}
+    button{width:100%;padding:12px;background:#27ae60;color:#fff;border:none;border-radius:6px;font-size:16px;cursor:pointer;margin-top:6px;}
+    button:hover{background:#219150;}
+    .extra{margin-top:12px;font-size:14px;text-align:center;}
+    .extra a{color:#3498db;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Landlord Sign Up</h2>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="message {% if message.tags %}{{ message.tags }}{% endif %}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+
+      <div class="field">
+        <label for="{{ form.username.id_for_label }}">Username</label>
+        {{ form.username.errors }}
+        {{ form.username }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.email.id_for_label }}">Email</label>
+        {{ form.email.errors }}
+        {{ form.email }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.phone_number.id_for_label }}">Phone</label>
+        {{ form.phone_number.errors }}
+        {{ form.phone_number }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password1.id_for_label }}">Password</label>
+        {{ form.password1.errors }}
+        {{ form.password1 }}
+      </div>
+
+      <div class="field">
+        <label for="{{ form.password2.id_for_label }}">Confirm password</label>
+        {{ form.password2.errors }}
+        {{ form.password2 }}
+      </div>
+
+      <button type="submit">Sign Up</button>
+
+      <div class="extra">
+        <p>Already have an account? <a href="{% url 'login' %}">Login here</a></p>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

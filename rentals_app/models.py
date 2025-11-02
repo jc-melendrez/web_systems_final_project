@@ -1,15 +1,10 @@
 from django.db import models
+from django.contrib.auth.models import AbstractUser
 
-class Landlord(models.Model):
-    landlord_id = models.AutoField(primary_key=True)
-    name = models.CharField(max_length=100)
-    email = models.CharField(max_length=100)
+class Landlord(AbstractUser):
     phone_number = models.CharField(max_length=100)
-    password = models.CharField(max_length=100)
-
     class Meta:
         db_table = 'landlords'
-        managed = False
 
 class Tenants(models.Model):
     class Status(models.TextChoices):
@@ -25,7 +20,6 @@ class Tenants(models.Model):
 
     class Meta:
         db_table = 'tenants'
-        managed = False
 
 class Rentals(models.Model):
     class Status(models.TextChoices):
@@ -34,14 +28,15 @@ class Rentals(models.Model):
         OCCUPIED = 'occupied', 'Occupied'
 
     rental_id = models.AutoField(primary_key=True)
-    landlord_id = models.ForeignKey(Landlord, on_delete=models.CASCADE)
+    landlord = models.ForeignKey(Landlord, on_delete=models.CASCADE)
     title = models.CharField(max_length=100)
-    location = models.CharField(max_length=100)
+    description = models.TextField()
+    property = models.CharField(max_length=100)
+    image = models.ImageField(upload_to='images/', null=True, blank=True)
     price = models.DecimalField(max_digits=10, decimal_places=2)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.AVAILABLE)
-
+    date = models.DateTimeField(auto_now_add=True)
     class Meta:
-        managed = False
         db_table = 'rentals'
 
 class Applications(models.Model):
@@ -51,10 +46,21 @@ class Applications(models.Model):
         REJECTED = 'rejected', 'Rejected'
 
     application_id = models.AutoField(primary_key=True)
-    tenant_id = models.ForeignKey(Tenants, on_delete=models.CASCADE)
-    rental_id = models.ForeignKey(Rentals, on_delete=models.CASCADE)
+    tenant = models.ForeignKey(Tenants, on_delete=models.CASCADE)
+    rental = models.ForeignKey(Rentals, on_delete=models.CASCADE)
+    message = models.TextField()
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
+    date = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         db_table = 'applications'
-        managed = False
+
+class Payments(models.Model):
+    payment_id = models.AutoField(primary_key=True)
+    tenant = models.ForeignKey(Tenants, on_delete=models.CASCADE)
+    rent_amount = models.IntegerField()
+    amount_paid = models.IntegerField()
+    balance_due = models.IntegerField()
+
+    class Meta:
+        db_table = 'payments'

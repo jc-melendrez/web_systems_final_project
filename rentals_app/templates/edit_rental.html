@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Rental</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background-color: #f7f9fb;
+      margin: 0;
+      padding: 0;
+      color: #2c3e50;
+    }
+
+    header {
+      background-color: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      border-radius: 10px;
+      padding: 25px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 20px;
+      color: #2c3e50;
+      text-align: center;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    form input[type="text"],
+    form input[type="number"],
+    form input[type="file"],
+    form textarea,
+    form select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .form-actions button,
+    .form-actions a {
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 14px;
+      text-decoration: none;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+    }
+
+    .form-actions button {
+      background: #27ae60;
+      color: white;
+    }
+
+    .form-actions button:hover {
+      background: #219150;
+    }
+
+    .form-actions a {
+      background: #bdc3c7;
+      color: #2c3e50;
+    }
+
+    .form-actions a:hover {
+      background: #95a5a6;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Landlord Dashboard</h1>
+    <nav>
+      <a href="{% url 'home' %}">Dashboard</a>
+      <a href="{% url 'rentals' %}">Rentals</a>
+      <a href="{% url 'applications' %}">Applications</a>
+      <a href="{% url 'logout' %}" onclick="return confirm('Are you sure you want to logout?')">Logout</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2>➕ Edit Rental</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <label for="{{ form.title.id_for_label }}">Title <span>*</span></label>
+        {{ form.title }}
+
+        <label for="{{ form.property.id_for_label }}">Property <span>*</span></label>
+        {{ form.property }}
+
+        <label for="{{ form.description.id_for_label }}">Description</label>
+        {{ form.description }}
+
+        <label for="{{ form.price.id_for_label }}">Monthly Rent (₱) <span>*</span></label>
+        {{ form.price }}
+
+        <label for="{{ form.status.id_for_label }}">Status <span>*</span></label>
+        {{ form.status }}
+
+        <label for="{{ form.image.id_for_label }}">Property Image</label>
+        {{ form.image }}
+
+        <div class="form-actions">
+            <button type="submit">Save</button>
+            <a href="{% url 'rentals' %}">Cancel</a>
+        </div>
+    </form>
+
+  </div>
+
+</body>
+</html>
